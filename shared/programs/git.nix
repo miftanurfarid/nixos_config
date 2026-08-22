@@ -4,8 +4,8 @@
   programs.git = {
     enable = true;
     settings = {
-      user.name = "Your Name";
-      user.email = "your.email@example.com";
+      user.name = "miftanurfarid";
+      user.email = "miftanurfarid@gmail.com";
       init.defaultBranch = "main";
       pull.rebase = false;
     };
