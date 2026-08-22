@@ -41,6 +41,8 @@
       # Advanced
       shell = "${pkgs.zsh}/bin/zsh";
       editor = "nvim";
+      # Use login shell to source zsh configuration
+      shell_integration = "yes";
       
       # Disable confirmation on close
       confirm_os_window_close = 0;
