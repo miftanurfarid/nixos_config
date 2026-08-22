@@ -9,6 +9,7 @@
     ../../shared/programs/git.nix
     ../../shared/programs/neovim.nix
     ../../shared/programs/zsh.nix
+    ../../shared/programs/firefox.nix
   ];
 
   home.stateVersion = "24.05";

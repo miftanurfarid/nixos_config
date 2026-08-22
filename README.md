@@ -66,7 +66,7 @@ nixos_config/
 
 ### Prerequisites
 
-- NixOS 24.05 atau lebih baru
+- NixOS 26.05 atau lebih baru
 - Nix Flakes enabled
 
 ### Clone Repository
@@ -163,8 +163,12 @@ Home Manager digunakan untuk per-user configuration:
   imports = [
     ./packages.nix
     ../../shared/programs/git.nix
+    ../../shared/programs/neovim.nix
     ../../shared/programs/zsh.nix
   ];
+  
+  home.stateVersion = "24.05";
+  programs.home-manager.enable = true;
 }
 ```
 
