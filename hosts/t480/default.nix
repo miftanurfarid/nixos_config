@@ -23,6 +23,7 @@
   users.users.mnf = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];
+    shell = pkgs.zsh;  # Set Zsh as default shell
   };
 
   system.stateVersion = "26.05";

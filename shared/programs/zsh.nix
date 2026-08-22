@@ -17,5 +17,23 @@
       theme = "robbyrussell";
       plugins = [ "git" "sudo" ];
     };
+    
+    # Multi-line prompt: directory on top, prompt below
+    initExtra = ''
+      # Custom prompt with directory above
+      setopt PROMPT_SUBST
+      
+      # Function to show current directory
+      precmd() {
+        print -P "%F{cyan}%~%f"
+      }
+      
+      # Simple prompt on next line
+      PROMPT='%F{green}➜%f  '
+      
+      # Right prompt (optional - can show git branch)
+      # RPROMPT='%F{yellow}$(git_prompt_info)%f'
+    '';
   };
 }
+

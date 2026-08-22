@@ -10,6 +10,7 @@
     ../../shared/programs/neovim.nix
     ../../shared/programs/zsh.nix
     ../../shared/programs/firefox.nix
+    ../../shared/programs/kitty.nix
   ];
 
   home.stateVersion = "26.05";
