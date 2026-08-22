@@ -14,7 +14,7 @@ in
     enable = true;
     policies.ExtensionSettings.${bitwardenId} = {
       installation_mode = "force_installed";
-      install_url = "file://${bitwardenAddon}/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/${bitwardenId}.xpi";
+      install_url = "https://addons.mozilla.org/firefox/downloads/file/4970633/bitwarden_password_manager-2026.8.0.xpi";
     };
     profiles.default = {
       id = 0;
