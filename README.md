@@ -28,8 +28,8 @@
 
 | Hostname | Type | User | Description |
 |----------|------|------|-------------|
-| `padslim3` | Laptop | `nh` | Main development machine |
-| `t480` | Laptop | `mnf` | ThinkPad T480 |
+| `t480` | Laptop | `mnf` | ThinkPad T480 - Main development machine |
+| `padslim3` | Laptop | `nh` | Lenovo Ideapad Slim 3 - Secondary laptop |
 | `t480-vm` | VM | `mnf` | Virtual machine for testing |
 
 ## 📁 Struktur Direktori
