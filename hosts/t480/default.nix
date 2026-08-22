@@ -8,6 +8,7 @@
     ../../modules/system/networking.nix
     ../../modules/system/users.nix
     ../../modules/system/locale.nix
+    ../../modules/system/nix.nix
     ../../modules/system/editor.nix
     ../../modules/system/desktop/kde.nix
     ../../modules/hardware/laptop.nix
