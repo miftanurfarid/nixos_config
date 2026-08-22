@@ -11,7 +11,7 @@
     };
     
     # Theme file path (kitty loads .conf files from share/kitty/themes/)
-    themeFile = "gruvbox_dark_medium.conf";
+    themeFile = "gruvbox_dark_medium";
     
     settings = {
       # Window
