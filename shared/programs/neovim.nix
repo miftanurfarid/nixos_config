@@ -84,27 +84,26 @@
         plugin = nvim-lspconfig;
         type = "lua";
         config = ''
-          local lspconfig = require('lspconfig')
+          -- Use new vim.lsp.config API (Neovim 0.11+)
+          vim.lsp.config('*', {
+            root_markers = { '.git' },
+          })
           
-          -- Python
-          lspconfig.pyright.setup{}
+          -- Setup language servers
+          local servers = {
+            'pyright',           -- Python
+            'ts_ls',             -- TypeScript/JavaScript
+            'html',              -- HTML
+            'cssls',             -- CSS
+            'jsonls',            -- JSON
+            'tailwindcss',       -- Tailwind CSS
+            'texlab',            -- LaTeX
+            'marksman',          -- Markdown
+          }
           
-          -- TypeScript/JavaScript
-          lspconfig.ts_ls.setup{}
-          
-          -- HTML/CSS/JSON
-          lspconfig.html.setup{}
-          lspconfig.cssls.setup{}
-          lspconfig.jsonls.setup{}
-          
-          -- Tailwind CSS
-          lspconfig.tailwindcss.setup{}
-          
-          -- LaTeX
-          lspconfig.texlab.setup{}
-          
-          -- Markdown
-          lspconfig.marksman.setup{}
+          for _, lsp in ipairs(servers) do
+            vim.lsp.enable(lsp)
+          end
           
           -- Keybindings
           vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
@@ -159,10 +158,19 @@
         plugin = nvim-treesitter.withAllGrammars;
         type = "lua";
         config = ''
-          require('nvim-treesitter.configs').setup {
-            highlight = { enable = true },
-            indent = { enable = true },
-          }
+          -- Use new treesitter setup API
+          vim.treesitter.language.register('python', 'python')
+          vim.treesitter.language.register('lua', 'lua')
+          vim.treesitter.language.register('javascript', 'javascript')
+          vim.treesitter.language.register('typescript', 'typescript')
+          vim.treesitter.language.register('html', 'html')
+          vim.treesitter.language.register('css', 'css')
+          vim.treesitter.language.register('json', 'json')
+          vim.treesitter.language.register('markdown', 'markdown')
+          vim.treesitter.language.register('latex', 'latex')
+          
+          -- Enable highlighting
+          vim.cmd([[syntax enable]])
         '';
       }
       
