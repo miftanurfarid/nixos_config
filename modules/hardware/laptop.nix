@@ -3,6 +3,8 @@
 {
   # Laptop-specific settings
   services.thermald.enable = true;
+  
+  # TLP for power management
   services.tlp = {
     enable = true;
     settings = {
@@ -13,6 +15,9 @@
       STOP_CHARGE_THRESH_BAT0 = 80;
     };
   };
+  
+  # Disable power-profiles-daemon (conflicts with TLP)
+  services.power-profiles-daemon.enable = false;
   
   # Touchpad support
   services.libinput.enable = true;
