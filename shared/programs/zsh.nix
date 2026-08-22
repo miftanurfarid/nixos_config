@@ -2,8 +2,6 @@
 
 {
   # Enable Zsh system-wide (required when setting user shell to zsh)
-  programs.zsh.enable = true;
-  
   programs.zsh = {
     enable = true;
     enableCompletion = true;
