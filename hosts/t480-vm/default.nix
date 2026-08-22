@@ -14,6 +14,9 @@
     ../../modules/hardware/audio.nix
   ];
 
+  home-manager.useGlobalPkgs = true;
+  home-manager.useUserPackages = true;
+
   # Bootloader - GRUB for VM (not UEFI)
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";
