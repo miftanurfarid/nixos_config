@@ -12,6 +12,7 @@
     ../../modules/system/desktop/kde.nix
     ../../modules/system/services/printing.nix
     ../../modules/hardware/audio.nix
+    ../../shared/programs/firefox.nix
   ];
 
   # Bootloader - GRUB for VM (not UEFI)
