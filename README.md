@@ -1,30 +1,80 @@
-# NixOS Configuration
+<div align="center">
 
-Konfigurasi NixOS modular dengan Flake dan Home Manager untuk 3 sistem:
-- **padslim3** (laptop, user: nh)
-- **t480** (laptop, user: mnf)
-- **t480-vm** (virtual machine, user: mnf)
+# 🚀 NixOS Configuration
 
-## Struktur Direktori
+[![NixOS](https://img.shields.io/badge/NixOS-26.05-blue.svg?style=flat-square&logo=nixos&logoColor=white)](https://nixos.org)
+[![Flakes](https://img.shields.io/badge/Nix_Flakes-enabled-informational.svg?style=flat-square&logo=nixos&logoColor=white)](https://nixos.wiki/wiki/Flakes)
+[![Home Manager](https://img.shields.io/badge/Home_Manager-enabled-orange.svg?style=flat-square)](https://github.com/nix-community/home-manager)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+
+*Konfigurasi NixOS modular dengan Flake dan Home Manager untuk multiple hosts*
+
+[Features](#features) • [Struktur](#struktur-direktori) • [Quick Start](#quick-start) • [Hosts](#hosts)
+
+</div>
+
+---
+
+## 📋 Features
+
+- ✨ **Flake-based** - Reproducible dan declarative configuration
+- 🏠 **Home Manager** - Per-user environment management  
+- 🔧 **Modular** - Reusable modules untuk system dan hardware
+- 🖥️ **Multi-host** - Support untuk laptops dan VMs
+- 🎨 **Multiple DEs** - GNOME, KDE Plasma, Hyprland ready
+- 🔋 **Laptop optimized** - TLP, thermald, power management
+
+## 🖥️ Hosts
+
+| Hostname | Type | User | Description |
+|----------|------|------|-------------|
+| `padslim3` | Laptop | `nh` | Main development machine |
+| `t480` | Laptop | `mnf` | ThinkPad T480 |
+| `t480-vm` | VM | `mnf` | Virtual machine for testing |
+
+## 📁 Struktur Direktori
 
 ```
 nixos_config/
 ├── flake.nix                 # Entry point flake
+├── flake.lock                # Lock file untuk reproducibility
 ├── hosts/                    # Konfigurasi per-host
 │   ├── padslim3/
 │   ├── t480/
 │   └── t480-vm/
 ├── modules/                  # Module sistem yang bisa direuse
-│   ├── system/
-│   └── hardware/
+│   ├── system/              # System-level modules
+│   │   ├── boot.nix
+│   │   ├── networking.nix
+│   │   ├── desktop/         # Desktop environments
+│   │   └── services/        # System services
+│   └── hardware/            # Hardware-specific modules
+│       ├── audio.nix
+│       ├── bluetooth.nix
+│       ├── graphics.nix
+│       └── laptop.nix
 ├── home/                     # Home Manager configs per-user
 │   ├── nh/
 │   └── mnf/
 ├── shared/                   # Konfigurasi shared
+│   ├── packages.nix
+│   └── programs/            # Shared program configs
 └── overlays/                 # Nixpkgs overlays
 ```
 
-## Cara Pakai
+## 🚀 Quick Start
+
+### Prerequisites
+
+- NixOS 24.05 atau lebih baru
+- Nix Flakes enabled
+
+### Clone Repository
+
+```bash
+git clone <your-repo-url> ~/nixos_config
+cd ~/nixos_config
+```
 
 ### Rebuild Sistem
 
@@ -39,11 +89,17 @@ sudo nixos-rebuild switch --flake .#t480
 sudo nixos-rebuild switch --flake .#t480-vm
 ```
 
-### Update Flake
+### Update Dependencies
 
 ```bash
+# Update semua inputs
 nix flake update
+
+# Update input tertentu
+nix flake lock --update-input nixpkgs
 ```
+
+## 🛠️ Development
 
 ### Testing (tanpa switch)
 
@@ -57,16 +113,122 @@ sudo nixos-rebuild test --flake .#padslim3
 nixos-rebuild build --flake .#padslim3
 ```
 
-## Langkah Berikutnya
+### Validasi Konfigurasi
 
-1. Copy configuration.nix dan hardware-configuration.nix dari masing-masing sistem ke folder hosts/ yang sesuai
-2. Sesuaikan module yang diimport di hosts/*/default.nix
-3. Customize shared programs di shared/programs/
-4. Tambahkan packages yang dibutuhkan
-5. Test rebuild
+```bash
+# Check syntax dan dependencies
+nix flake check
 
-## Tips
+# Show available outputs
+nix flake show
 
-- Gunakan `nix flake check` untuk validasi
-- Gunakan `nix flake show` untuk melihat output yang tersedia
-- Module di modules/ bisa dicampur-match sesuai kebutuhan per host
+# Show flake metadata
+nix flake metadata
+```
+
+## 📦 Module System
+
+Konfigurasi ini menggunakan sistem modular untuk memudahkan maintenance dan reusability:
+
+### System Modules
+- **boot.nix** - Bootloader configuration
+- **networking.nix** - Network dan firewall
+- **users.nix** - User management
+- **locale.nix** - Timezone dan locale (Asia/Jakarta)
+
+### Desktop Environments
+- **gnome.nix** - GNOME Desktop
+- **kde.nix** - KDE Plasma 6
+- **hyprland.nix** - Hyprland Wayland Compositor
+
+### Hardware Modules
+- **audio.nix** - PipeWire audio stack
+- **bluetooth.nix** - Bluetooth support
+- **graphics.nix** - GPU drivers (Intel/NVIDIA/AMD)
+- **laptop.nix** - Laptop optimizations (TLP, thermald)
+
+### Services
+- **ssh.nix** - OpenSSH server
+- **docker.nix** - Docker containerization
+- **printing.nix** - CUPS printing
+
+## 🏡 Home Manager
+
+Home Manager digunakan untuk per-user configuration:
+
+```nix
+# Contoh: home/nh/home.nix
+{
+  home.username = "nh";
+  home.homeDirectory = "/home/nh";
+  
+  imports = [
+    ./packages.nix
+    ../../shared/programs/git.nix
+    ../../shared/programs/zsh.nix
+  ];
+}
+```
+
+## 📝 Customization
+
+### Menambah Host Baru
+
+1. Buat folder di `hosts/new-hostname/`
+2. Copy `configuration.nix` dan `hardware-configuration.nix`
+3. Buat `default.nix` dengan imports yang sesuai
+4. Tambahkan entry di `flake.nix`:
+
+```nix
+new-hostname = nixpkgs.lib.nixosSystem {
+  system = "x86_64-linux";
+  modules = [ ./hosts/new-hostname ];
+};
+```
+
+### Menambah User Baru
+
+1. Buat folder di `home/new-user/`
+2. Buat `home.nix` dan `packages.nix`
+3. Update `flake.nix` untuk include user baru
+
+## 🔧 Troubleshooting
+
+### Rebuild Gagal
+
+```bash
+# Verbose output
+sudo nixos-rebuild switch --flake .#padslim3 --show-trace
+
+# Rollback ke generasi sebelumnya
+sudo nixos-rebuild switch --rollback
+```
+
+### Flake Lock Issues
+
+```bash
+# Regenerate lock file
+rm flake.lock
+nix flake lock
+```
+
+## 📚 Resources
+
+- [NixOS Manual](https://nixos.org/manual/nixos/stable/)
+- [Home Manager Manual](https://nix-community.github.io/home-manager/)
+- [Nix Flakes Wiki](https://nixos.wiki/wiki/Flakes)
+- [MyNixOS - Search Options](https://mynixos.com/)
+
+## 📄 License
+
+MIT License - feel free to use this configuration as a template for your own setup.
+
+---
+
+<div align="center">
+
+**⭐ Star this repo if you find it useful!**
+
+Made with ❤️ using [NixOS](https://nixos.org)
+
+</div>
