@@ -11,7 +11,7 @@
     };
     
     # Theme file path (kitty loads .conf files from share/kitty/themes/)
-    themeFile = "Tokyo Night.conf";
+    themeFile = "gruvbox_dark_medium.conf";
     
     settings = {
       # Window
