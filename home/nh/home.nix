@@ -12,6 +12,6 @@
     ../../shared/programs/firefox.nix
   ];
 
-  home.stateVersion = "24.05";
+  home.stateVersion = "26.05";
   programs.home-manager.enable = true;
 }

@@ -16,10 +16,13 @@
 
   networking.hostName = "t480";
   
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+  
   users.users.mnf = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];
   };
 
-  system.stateVersion = "24.05";
+  system.stateVersion = "26.05";
 }

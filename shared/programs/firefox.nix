@@ -1,8 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  programs.firefox = {
-    enable = true;
-    # Add Firefox-specific configuration here
-  };
+  # Firefox enabled system-wide
+  programs.firefox.enable = true;
 }

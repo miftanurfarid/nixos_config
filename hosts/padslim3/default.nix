@@ -16,11 +16,14 @@
 
   networking.hostName = "padslim3";
   
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+  
   # User-specific
   users.users.nh = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];
   };
 
-  system.stateVersion = "24.05"; # Sesuaikan
+  system.stateVersion = "26.05";
 }

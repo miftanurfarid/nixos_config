@@ -4,21 +4,29 @@
   imports = [
     ./configuration.nix
     ./hardware-configuration.nix
-    ../../modules/system/boot.nix
     ../../modules/system/networking.nix
     ../../modules/system/users.nix
     ../../modules/system/locale.nix
     ../../modules/system/desktop/kde.nix
+    ../../modules/system/services/printing.nix
     ../../modules/hardware/audio.nix
-    # VM tidak perlu laptop-specific modules (TLP, thermald)
   ];
+
+  # Bootloader - GRUB for VM (not UEFI)
+  boot.loader.grub.enable = true;
+  boot.loader.grub.device = "/dev/sda";
+  boot.loader.grub.useOSProber = true;
 
   networking.hostName = "t480-vm";
   
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+  
   users.users.mnf = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    description = "Mifta Nur Farid";
+    extraGroups = [ "wheel" "networkmanager" ];
   };
 
-  system.stateVersion = "24.05";
+  system.stateVersion = "26.05";
 }
