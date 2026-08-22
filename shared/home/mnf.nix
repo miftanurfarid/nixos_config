@@ -8,8 +8,12 @@
     ../../shared/programs/hermes-agent.nix
   ];
 
-  # Copy custom kitty theme (referenced by shared/programs/kitty.nix)
+  # Copy custom kitty theme (referenced by shared/programs/kitty.nix) and the
+  # Konsole Gruvbox Dark Hard color scheme + profile (declarative; Konsole has
+  # no Home Manager module, so we place the files where Konsole reads them).
   home.file = {
     ".config/kitty/gruvbox-dark.conf".source = ../../shared/programs/gruvbox-dark.conf;
+    ".local/share/konsole/gruvbox-dark-hard.colorscheme".source = ../../shared/programs/gruvbox-dark-hard.colorscheme;
+    ".local/share/konsole/mnf.profile".source = ../../shared/programs/konsole-mnf.profile;
   };
 }
