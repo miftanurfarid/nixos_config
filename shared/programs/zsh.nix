@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 {
-  # Enable Zsh system-wide (required when setting user shell to zsh)
+  # Zsh configuration for home-manager
   programs.zsh = {
     enable = true;
     enableCompletion = true;

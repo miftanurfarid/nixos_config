@@ -9,6 +9,7 @@
     ../../modules/system/users.nix
     ../../modules/system/locale.nix
     ../../modules/system/editor.nix
+    ../../modules/system/shell.nix
     ../../modules/system/desktop/kde.nix
     ../../modules/hardware/laptop.nix
     ../../modules/hardware/audio.nix

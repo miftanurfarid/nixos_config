@@ -4,10 +4,12 @@
   imports = [
     ./configuration.nix
     ./hardware-configuration.nix
+    ../../modules/system/boot.nix
     ../../modules/system/networking.nix
     ../../modules/system/users.nix
     ../../modules/system/locale.nix
     ../../modules/system/editor.nix
+    ../../modules/system/shell.nix
     ../../modules/system/desktop/kde.nix
     ../../modules/system/services/printing.nix
     ../../modules/hardware/audio.nix
