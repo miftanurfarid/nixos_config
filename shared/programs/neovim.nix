@@ -11,9 +11,9 @@
     # Install additional packages needed by plugins
     extraPackages = with pkgs; [
       # Language servers
-      nodePackages.pyright              # Python LSP
-      nodePackages.typescript-language-server  # TypeScript/JavaScript LSP
-      nodePackages.vscode-langservers-extracted  # HTML/CSS/JSON LSP
+      pyright                           # Python LSP
+      typescript-language-server        # TypeScript/JavaScript LSP
+      vscode-langservers-extracted      # HTML/CSS/JSON LSP
       tailwindcss-language-server       # Tailwind CSS LSP
       lua-language-server               # Lua LSP
       texlab                            # LaTeX LSP
@@ -22,12 +22,12 @@
       # Formatters
       black                             # Python formatter
       isort                             # Python import sorter
-      nodePackages.prettier             # JS/TS/HTML/CSS formatter
+      prettier                          # JS/TS/HTML/CSS formatter
       stylua                            # Lua formatter
       
       # Linters
       ruff                              # Python linter (fast)
-      nodePackages.eslint               # JavaScript linter
+      eslint                            # JavaScript linter
       
       # Tools
       ripgrep                           # Fast grep (for Telescope)
