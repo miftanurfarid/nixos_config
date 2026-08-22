@@ -17,10 +17,19 @@
       url = "github:NousResearch/hermes-agent";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # NUR provides Firefox extension packages (firefox-addons repo).
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, hermes-agent, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, hermes-agent, nur, ... }@inputs:
     let
+      # Firefox add-on packages from NUR's firefox-addons repo.
+      nurAddons = nur.legacyPackages.x86_64-linux.repos.rycee.firefox-addons;
+
       # Build a host configuration with the shared Home Manager wiring.
       # Each host still owns its own hardware/user definition in
       # hosts/<name>/default.nix, so only the user name varies here.
@@ -35,6 +44,8 @@
             home-manager.backupFileExtension = "backup";
             home-manager.sharedModules = [ hermes-agent.homeManagerModules.default ];
             home-manager.users.${user} = import ./home/${user}/home.nix;
+            # Expose NUR firefox-addons to Home Manager modules.
+            home-manager.extraSpecialArgs.nurAddons = nurAddons;
           }
         ];
       };
@@ -61,7 +72,7 @@
             ./home/mnf/home.nix
             hermes-agent.homeManagerModules.default
           ];
-          extraSpecialArgs = { };
+          extraSpecialArgs = { inherit nurAddons; };
         };
         nh = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
@@ -70,7 +81,7 @@
             ./home/nh/home.nix
             hermes-agent.homeManagerModules.default
           ];
-          extraSpecialArgs = { };
+          extraSpecialArgs = { inherit nurAddons; };
         };
       };
     };
