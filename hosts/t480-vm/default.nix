@@ -8,7 +8,9 @@
     ../../modules/system/networking.nix
     ../../modules/system/users.nix
     ../../modules/system/locale.nix
-    # VM biasanya tidak perlu laptop-specific modules
+    ../../modules/system/desktop/kde.nix
+    ../../modules/hardware/audio.nix
+    # VM tidak perlu laptop-specific modules (TLP, thermald)
   ];
 
   networking.hostName = "t480-vm";

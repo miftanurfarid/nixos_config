@@ -8,8 +8,10 @@
     ../../modules/system/networking.nix
     ../../modules/system/users.nix
     ../../modules/system/locale.nix
+    ../../modules/system/desktop/kde.nix
     ../../modules/hardware/laptop.nix
-    # Tambahkan module lain sesuai kebutuhan
+    ../../modules/hardware/audio.nix
+    ../../modules/hardware/bluetooth.nix
   ];
 
   networking.hostName = "padslim3";

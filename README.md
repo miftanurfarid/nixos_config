@@ -21,7 +21,7 @@
 - 🏠 **Home Manager** - Per-user environment management  
 - 🔧 **Modular** - Reusable modules untuk system dan hardware
 - 🖥️ **Multi-host** - Support untuk laptops dan VMs
-- 🎨 **Multiple DEs** - GNOME, KDE Plasma, Hyprland ready
+- 🎨 **KDE Plasma** - Modern desktop environment with Wayland support
 - 🔋 **Laptop optimized** - TLP, thermald, power management
 
 ## 🖥️ Hosts
@@ -137,9 +137,7 @@ Konfigurasi ini menggunakan sistem modular untuk memudahkan maintenance dan reus
 - **locale.nix** - Timezone dan locale (Asia/Jakarta)
 
 ### Desktop Environments
-- **gnome.nix** - GNOME Desktop
-- **kde.nix** - KDE Plasma 6
-- **hyprland.nix** - Hyprland Wayland Compositor
+- **kde.nix** - KDE Plasma 6 Desktop Environment
 
 ### Hardware Modules
 - **audio.nix** - PipeWire audio stack
