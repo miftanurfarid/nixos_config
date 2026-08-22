@@ -3,7 +3,7 @@
 {
   programs.firefox = {
     enable = true;
-    profiles.default.extensions = with pkgs; [
+    profiles.default.extensions.packages = with pkgs; [
       (fetchFirefoxAddon {
         name = "bitwarden-password-manager";
         url = "https://addons.mozilla.org/firefox/downloads/file/4970633/bitwarden_password_manager-2026.8.0.xpi";
