@@ -11,7 +11,6 @@
     ../../shared/programs/zsh.nix
     ../../shared/programs/kitty.nix
     ../../shared/programs/desktop-apps.nix
-    ../../shared/programs/firefox.nix
   ];
 
   home.stateVersion = "26.05";
