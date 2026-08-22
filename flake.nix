@@ -12,11 +12,16 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     
 
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, hermes-agent, ... }@inputs: {
     nixosConfigurations = {
       # Laptop padslim3 - user: nh
       padslim3 = nixpkgs.lib.nixosSystem {
@@ -28,6 +33,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
+            home-manager.sharedModules = [ hermes-agent.homeManagerModules.default ];
             home-manager.users.nh = import ./home/nh/home.nix;
           }
         ];
@@ -43,6 +49,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
+            home-manager.sharedModules = [ hermes-agent.homeManagerModules.default ];
             home-manager.users.mnf = import ./home/mnf/home.nix;
           }
         ];
@@ -58,6 +65,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
+            home-manager.sharedModules = [ hermes-agent.homeManagerModules.default ];
             home-manager.users.mnf = import ./home/mnf/home.nix;
           }
         ];
