@@ -5,14 +5,8 @@
   home.homeDirectory = "/home/nh";
 
   imports = [
-    ./packages.nix
-    ../../shared/programs/git.nix
-    ../../shared/programs/neovim.nix
-    ../../shared/programs/zsh.nix
-    ../../shared/programs/kitty.nix
-    ../../shared/programs/desktop-apps.nix
-    ../../shared/programs/firefox.nix
-    ../../shared/programs/hermes-agent.nix
+    ../../shared/home/common.nix
+    ../../shared/home/nh.nix
   ];
 
   home.stateVersion = "26.05";

@@ -53,12 +53,15 @@ nixos_config/
 │       ├── bluetooth.nix
 │       ├── graphics.nix
 │       └── laptop.nix
-├── home/                     # Home Manager configs per-user
-│   ├── nh/
-│   └── mnf/
+├── home/                     # Home Manager entry per-user (thin wrappers)
+│   ├── nh/home.nix          #   imports shared/home/common + shared/home/nh
+│   └── mnf/home.nix         #   imports shared/home/common + shared/home/mnf
 ├── shared/                   # Konfigurasi shared
-│   ├── packages.nix
-│   └── programs/            # Shared program configs
+│   ├── home/                # HM program layers
+│   │   ├── common.nix       #   apps untuk SEMUA host (git, nvim, zsh, kitty, firefox, hermes, kate)
+│   │   ├── mnf.nix          #   apps khusus t480 & t480-vm (desktop-apps: chrome, libreoffice)
+│   │   └── nh.nix           #   apps khusus padslim3 (kosong, isi nanti)
+│   └── programs/            #   definisi per-program (git.nix, neovim.nix, ...)
 └── overlays/                 # Nixpkgs overlays
 ```
 

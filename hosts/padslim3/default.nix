@@ -4,13 +4,7 @@
   imports = [
     ./configuration.nix
     ./hardware-configuration.nix
-    ../../modules/system/boot.nix
-    ../../modules/system/networking.nix
-    ../../modules/system/users.nix
-    ../../modules/system/locale.nix
-    ../../modules/system/nix.nix
-    ../../modules/system/editor.nix
-    ../../modules/system/desktop/kde.nix
+    ../../modules/common.nix
     ../../modules/hardware/laptop.nix
     ../../modules/hardware/audio.nix
     ../../modules/hardware/bluetooth.nix
@@ -18,10 +12,10 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-  
+
   users.users.nh = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" ];
+    extraGroups = [ "wheel" "networkmanager" "docker" ];
     shell = pkgs.zsh;  # Set Zsh as default shell
   };
 
