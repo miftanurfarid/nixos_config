@@ -10,6 +10,7 @@
     ../../shared/programs/neovim.nix
     ../../shared/programs/zsh.nix
     ../../shared/programs/kitty.nix
+    ../../shared/programs/desktop-apps.nix
     ../../shared/programs/firefox.nix
   ];
 
