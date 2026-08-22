@@ -20,7 +20,7 @@
     };
     
     # Multi-line prompt: directory on top, prompt below
-    initExtra = ''
+    initContent = ''
       # Custom prompt with directory above
       setopt PROMPT_SUBST
       

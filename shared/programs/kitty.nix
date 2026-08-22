@@ -10,8 +10,8 @@
       size = 11;
     };
     
-    # Theme - Tokyo Night to match Neovim
-    theme = "Tokyo Night";
+    # Theme file path (kitty loads .conf files from share/kitty/themes/)
+    themeFile = "Tokyo Night.conf";
     
     settings = {
       # Window
