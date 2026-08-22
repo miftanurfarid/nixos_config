@@ -21,5 +21,6 @@
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  virtualisation.virtualbox.guest.enable = true;
+  # VirtualBox guest tools disabled due to kernel 6.18.44 incompatibility
+  # virtualisation.virtualbox.guest.enable = true;
 }
