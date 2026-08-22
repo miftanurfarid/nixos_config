@@ -2,7 +2,11 @@
   description = "NixOS Configuration with Home Manager";
 
   inputs = {
+    # Use unstable branch for latest packages
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    
+    # Alternative: use stable release
+    # nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11";
     
     home-manager = {
       url = "github:nix-community/home-manager";

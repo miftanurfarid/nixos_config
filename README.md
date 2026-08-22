@@ -212,12 +212,24 @@ rm flake.lock
 nix flake lock
 ```
 
+## 📦 Package Channels
+
+Repository ini menggunakan **nixos-unstable** untuk mendapatkan package terbaru.
+
+Untuk informasi lengkap tentang:
+- Cara mix stable & unstable packages
+- Per-package override
+- Channel management
+
+Lihat [docs/PACKAGE_CHANNELS.md](docs/PACKAGE_CHANNELS.md)
+
 ## 📚 Resources
 
 - [NixOS Manual](https://nixos.org/manual/nixos/stable/)
 - [Home Manager Manual](https://nix-community.github.io/home-manager/)
 - [Nix Flakes Wiki](https://nixos.wiki/wiki/Flakes)
 - [MyNixOS - Search Options](https://mynixos.com/)
+- [Nix Package Search](https://search.nixos.org/packages)
 
 ## 📄 License
 
