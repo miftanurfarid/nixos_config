@@ -7,6 +7,7 @@
   imports = [
     ./packages.nix
     ../../shared/programs/git.nix
+    ../../shared/programs/neovim.nix
     ../../shared/programs/zsh.nix
   ];
 
