@@ -9,7 +9,6 @@
     ../../modules/system/users.nix
     ../../modules/system/locale.nix
     ../../modules/system/editor.nix
-    ../../modules/system/shell.nix
     ../../modules/system/desktop/kde.nix
     ../../modules/system/services/printing.nix
     ../../modules/hardware/audio.nix
@@ -31,6 +30,9 @@
     extraGroups = [ "wheel" "networkmanager" ];
     shell = pkgs.zsh;  # Set Zsh as default shell
   };
+
+  # Enable Zsh system-wide (required before users shell is set)
+  programs.zsh.enable = true;
 
   system.stateVersion = "26.05";
 }
