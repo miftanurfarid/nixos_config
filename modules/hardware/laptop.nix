@@ -21,4 +21,11 @@
   
   # Touchpad support
   services.libinput.enable = true;
+
+  # fastfetch: system-info fetch tool (logo + specs) on every laptop.
+  # Sits here so both laptop hosts (t480, padslim3) get it without duplication;
+  # the t480-vm host does not import this module, so it stays VM-only-free.
+  environment.systemPackages = with pkgs; [
+    fastfetch
+  ];
 }
