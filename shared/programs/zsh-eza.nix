@@ -8,6 +8,6 @@
   # shellAliases is merged across modules by Home Manager, so this adds `ls`
   # without touching the existing `ll`/`update` aliases in shared/programs/zsh.nix.
   programs.zsh.shellAliases = {
-    ls = "eza --icons=auto";
+    ls = "eza --icons=always";
   };
 }
