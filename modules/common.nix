@@ -16,5 +16,6 @@
     # Services available on every host (previously orphaned modules)
     ./system/services/ssh.nix
     ./system/services/docker.nix
+    ./system/services/9router.nix
   ];
 }

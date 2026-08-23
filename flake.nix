@@ -30,6 +30,11 @@
       # Firefox add-on packages from NUR's firefox-addons repo.
       nurAddons = nur.legacyPackages.x86_64-linux.repos.rycee.firefox-addons;
 
+      # Local package set (built from ./pkgs) using the same pinned nixpkgs.
+      # Exposed both as a flake output (`.#9router`) and injected into the
+      # system package set via an overlay so services can use pkgs."9router".
+      localPkgs = import ./pkgs { pkgs = nixpkgs.legacyPackages.x86_64-linux; };
+
       # Build a host configuration with the shared Home Manager wiring.
       # Each host still owns its own hardware/user definition in
       # hosts/<name>/default.nix, so only the user name varies here.
@@ -39,6 +44,10 @@
           ./hosts/${name}
           home-manager.nixosModules.home-manager
           {
+            # Expose local packages (e.g. 9router) to all modules.
+            _module.args.localPkgs = localPkgs;
+            nixpkgs.overlays = [ (final: prev: { "9router" = prev.callPackage ./pkgs/9router { nodejs = prev.nodejs_24; }; }) ];
+
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
@@ -50,6 +59,9 @@
         ];
       };
     in {
+      # Local packages exposed as flake outputs (built via `nix build .#9router`).
+      packages.x86_64-linux."9router" = localPkgs."9router";
+
       nixosConfigurations = {
         # Laptop padslim3 - user: nh
         padslim3 = mkHost "padslim3" "nh";

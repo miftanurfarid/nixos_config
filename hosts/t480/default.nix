@@ -10,6 +10,9 @@
     ../../modules/hardware/bluetooth.nix
   ];
 
+  # 9Router AI gateway (mnf only) — runs as the mnf user on localhost:20128.
+  services."9router".enable = true;
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 

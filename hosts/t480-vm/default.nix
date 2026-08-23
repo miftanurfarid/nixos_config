@@ -8,6 +8,9 @@
     ../../modules/system/services/printing.nix
   ];
 
+  # 9Router AI gateway (mnf only) — runs as the mnf user on localhost:20128.
+  services."9router".enable = true;
+
   # Bootloader - GRUB for VM (not UEFI)
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";
