@@ -22,6 +22,11 @@
     # Google's TUI agent client (binary: agy). mnf-only, same scope as rclone.
     # Unfree, but allowUnfree is already set on the mnf hosts.
     antigravity-cli
+    # PDF command-line utilities (pdftotext, pdftoppm, pdfinfo, ...).
+    # mnf-only, same scope as rclone.
+    poppler-utils
+    # File indexing/search (locate/updatedb). mnf-only.
+    mlocate
   ];
 
   # Copy custom kitty theme (referenced by shared/programs/kitty.nix) and the
