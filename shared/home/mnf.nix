@@ -8,6 +8,11 @@
     ../../shared/programs/hermes-agent.nix
   ];
 
+  # Modern ls replacement (Rust). mnf-specific dev tooling.
+  home.packages = with pkgs; [
+    eza
+  ];
+
   # Copy custom kitty theme (referenced by shared/programs/kitty.nix) and the
   # Konsole Gruvbox Dark Hard color scheme + profile (declarative; Konsole has
   # no Home Manager module, so we place the files where Konsole reads them).
