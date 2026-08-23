@@ -4,10 +4,10 @@
   programs.kitty = {
     enable = true;
     
-    # Font configuration
+    # Font configuration (size 10 to match the Konsole profile)
     font = {
       name = "JetBrains Mono";
-      size = 11;
+      size = 10;
     };
     
     # Theme file path (kitty loads .conf files from share/kitty/themes/)
