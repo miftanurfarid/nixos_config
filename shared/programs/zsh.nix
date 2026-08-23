@@ -25,7 +25,7 @@
 
     # Spaceship manages the whole prompt (including the git branch) itself,
     # so we must NOT override PROMPT/RPROMPT here.
-    initExtra = ''
+    initContent = ''
       # Tune a couple of spaceship sections to taste (optional).
       SPACESHIP_PROMPT_ADD_NEWLINE="true"
       SPACESHIP_GIT_BRANCH_SHOW="true"
