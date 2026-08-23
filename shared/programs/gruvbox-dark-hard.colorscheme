@@ -1,101 +1,64 @@
-[General]
-Description=Gruvbox Dark Hard
-Opacity=1
-
 [Background]
-Color=#1d2021
+Color=29,32,33
 
 [BackgroundIntense]
-Color=#282828
-
-[Foreground]
-Color=#ebdbb2
-
-[ForegroundIntense]
-Bold=true
-Color=#ebdbb2
+Color=29,32,33
 
 [Color0]
-Color=#282828
+Color=29,32,33
+
 [Color0Intense]
-Color=#928374
+Color=146,131,116
 
 [Color1]
-Color=#cc241d
+Color=204,36,29
+
 [Color1Intense]
-Color=#fb4934
+Color=251,73,52
 
 [Color2]
-Color=#98971a
+Color=152,151,26
+
 [Color2Intense]
-Color=#b8bb26
+Color=184,187,38
 
 [Color3]
-Color=#d79921
+Color=215,153,33
+
 [Color3Intense]
-Color=#fabd2f
+Color=250,189,47
 
 [Color4]
-Color=#458588
+Color=69,133,136
+
 [Color4Intense]
-Color=#83a598
+Color=131,165,152
 
 [Color5]
-Color=#b16286
+Color=177,98,134
+
 [Color5Intense]
-Color=#d3869b
+Color=211,134,155
 
 [Color6]
-Color=#689d6a
+Color=104,157,106
+
 [Color6Intense]
-Color=#8ec07c
+Color=142,192,124
 
 [Color7]
-Color=#a89984
+Color=235,219,178
+
 [Color7Intense]
-Color=#ebdbb2
+Color=235,219,178
 
-[Color8]
-Color=#928374
-[Color8Intense]
-Color=#bdae93
+[Foreground]
+Color=235,219,178
 
-[Color9]
-Color=#fb4934
-[Color9Intense]
-Color=#fb4934
+[ForegroundIntense]
+Color=235,219,178
 
-[Color10]
-Color=#b8bb26
-[Color10Intense]
-Color=#b8bb26
-
-[Color11]
-Color=#fabd2f
-[Color11Intense]
-Color=#fabd2f
-
-[Color12]
-Color=#83a598
-[Color12Intense]
-Color=#83a598
-
-[Color13]
-Color=#d3869b
-[Color13Intense]
-Color=#d3869b
-
-[Color14]
-Color=#8ec07c
-[Color14Intense]
-Color=#8ec07c
-
-[Color15]
-Color=#ebdbb2
-[Color15Intense]
-Color=#ebdbb2
-
-[Highlight]
-Color=#ebdbb2
-[HighlightedText]
-Color=#1d2021
+[General]
+Description=gruvbox-dark-hard
+Opacity=1.0
+Wallpaper=

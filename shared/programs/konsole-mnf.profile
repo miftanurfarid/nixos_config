@@ -2,7 +2,7 @@
 Name=mnf
 
 [Appearance]
-ColorScheme=Gruvbox Dark Hard
+ColorScheme=gruvbox-dark-hard
 Font=Monospace,10,-1,5,50,0,0,0,0,0
 
 [Scrolling]
