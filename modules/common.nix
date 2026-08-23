@@ -9,6 +9,16 @@
     fastfetch
   ];
 
+  # Locate/index service (declarative updatedb + daily timer). Provides the
+  # `locate` command system-wide; DB lives at /var/lib/locatedb. Uses plocate
+  # under the hood, so the manual `mlocate` package in shared/home/mnf.nix is
+  # redundant and removed there.
+  services.locate = {
+    enable = true;
+    # Periodically (daily by default) rebuild the index.
+    interval = "daily";
+  };
+
   # Modules shared by every host. Host-specific files (hosts/<name>/default.nix)
   # add only what is unique to them (hardware, printing, bootloader, etc.).
   imports = [

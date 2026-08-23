@@ -25,8 +25,6 @@
     # PDF command-line utilities (pdftotext, pdftoppm, pdfinfo, ...).
     # mnf-only, same scope as rclone.
     poppler-utils
-    # File indexing/search (locate/updatedb). mnf-only.
-    mlocate
   ];
 
   # Copy custom kitty theme (referenced by shared/programs/kitty.nix) and the
