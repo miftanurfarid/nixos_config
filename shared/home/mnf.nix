@@ -46,5 +46,21 @@
     ".local/share/konsole/gruvbox-dark-hard.colorscheme".source = ../../shared/programs/gruvbox-dark-hard.colorscheme;
     ".local/share/konsole/mnf.profile".source = ../../shared/programs/konsole-mnf.profile;
     ".config/konsolerc".source = ../../shared/programs/konsolerc;
+
+    # VSCodium settings (declarative). Use a Nerd Font for the integrated
+    # terminal so glyphs like the git-branch symbol () and prompt arrows
+    # render instead of tofu boxes. Editor font also set to the Nerd Font for
+    # consistency with kitty/Konsole.
+    ".config/VSCodium/User/settings.json".text = ''
+      {
+        "editor.fontFamily": "JetBrainsMono Nerd Font",
+        "editor.fontLigatures": true,
+        "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
+        "terminal.integrated.fontSize": 10,
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "files.defaultLanguage": "markdown",
+        "workbench.colorTheme": "Gruvbox Dark Hard"
+      }
+    '';
   };
 }
