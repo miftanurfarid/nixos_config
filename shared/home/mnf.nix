@@ -12,6 +12,9 @@
   # Modern ls replacement (Rust). mnf-specific dev tooling.
   home.packages = with pkgs; [
     eza
+    # Nerd Font required so terminal glyphs (eza icons, spaceship prompt) render
+    # instead of tofu boxes. Adding to home.packages registers it with fontconfig.
+    nerd-fonts.jetbrains-mono
   ];
 
   # Copy custom kitty theme (referenced by shared/programs/kitty.nix) and the

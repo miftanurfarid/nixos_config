@@ -6,7 +6,7 @@
     
     # Font configuration (size 10 to match the Konsole profile)
     font = {
-      name = "JetBrains Mono";
+      name = "JetBrainsMono Nerd Font";
       size = 10;
     };
     
