@@ -19,6 +19,9 @@
     # excludes padslim3 (user nh). No Home Manager module, so home.packages is
     # the declarative path.
     rclone
+    # Google's TUI agent client (binary: agy). mnf-only, same scope as rclone.
+    # Unfree, but allowUnfree is already set on the mnf hosts.
+    antigravity-cli
   ];
 
   # Copy custom kitty theme (referenced by shared/programs/kitty.nix) and the
@@ -31,22 +34,5 @@
     ".local/share/konsole/gruvbox-dark-hard.colorscheme".source = ../../shared/programs/gruvbox-dark-hard.colorscheme;
     ".local/share/konsole/mnf.profile".source = ../../shared/programs/konsole-mnf.profile;
     ".config/konsolerc".source = ../../shared/programs/konsolerc;
-
-    # rclone remote scaffolding (declarative). Only the remote NAMES and type
-    # are declared here — NO client_id/secret/token, so nothing secret lands
-    # in git. Uses rclone's built-in OAuth client (no custom credentials).
-    # After `home-manager switch`, run once per remote to complete OAuth login:
-    #   rclone config reconnect gdrive_work:
-    #   rclone config reconnect gdrive_personal:
-    # The resulting token is written to the live rclone.conf outside this repo.
-    ".config/rclone/rclone.conf".text = ''
-      [gdrive_work]
-      type = drive
-      scope = drive
-
-      [gdrive_personal]
-      type = drive
-      scope = drive
-    '';
   };
 }
