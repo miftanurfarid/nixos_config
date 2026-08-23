@@ -33,7 +33,54 @@
     python312
     uv
     # TeX Live (small scheme) for building LaTeX disertasi to PDF.
+    # We deliberately stay on scheme-small and cherry-pick only what a
+    # disertasi needs, instead of pulling scheme-medium (~17G) or
+    # scheme-full (~39G). Any package already in scheme-small is merely
+    # re-referenced (Nix store is content-addressed, so no extra disk).
+    # latexmk is NOT in scheme-small (it ships with collection-binextra,
+    # which only medium/full pull in); LaTeX Workshop's default recipe needs
+    # it, so add it explicitly.
     texlive.combined.scheme-small
+    texlivePackages.latexmk
+    # --- Disertasi cherry-picks ---
+    # Bibliography / citations
+    texlivePackages.biblatex
+    texlivePackages.biber     # biblatex backend (not in scheme-small)
+    # Mathematics
+    texlivePackages.amsmath   # amsmath + amscls (align, cases, etc.)
+    texlivePackages.amsfonts  # amssymb, amsfonts
+    texlivePackages.mathtools
+    texlivePackages.trfsigns  # Laplace/Fourier transform symbols (engineering)
+    # Graphics / figures / diagrams
+    texlivePackages.graphics  # provides graphicx (nix attr name != CTAN)
+    texlivePackages.pgf       # provides tikz (nix attr name != CTAN)
+    texlivePackages.xcolor
+    texlivePackages.float
+    texlivePackages.caption   # also provides subcaption
+    # Tables
+    texlivePackages.booktabs
+    texlivePackages.multirow
+    texlivePackages.makecell
+    texlivePackages.siunitx
+    # Cross-ref / layout / typography
+    texlivePackages.hyperref
+    texlivePackages.cleveref
+    texlivePackages.enumitem
+    texlivePackages.geometry
+    texlivePackages.setspace
+    texlivePackages.microtype
+    texlivePackages.xpatch
+    texlivePackages.xstring
+    # Localization / quoting / URLs
+    texlivePackages.babel
+    texlivePackages.csquotes
+    texlivePackages.url
+    texlivePackages.natbib    # alt citation style
+    # Algorithms / code listings
+    texlivePackages.algorithm2e
+    texlivePackages.listings
+    # Boxes (tcolorbox pulls adjustbox/collectbox as deps automatically)
+    texlivePackages.tcolorbox
   ];
 
   # Copy custom kitty theme (referenced by shared/programs/kitty.nix) and the
