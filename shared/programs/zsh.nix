@@ -15,33 +15,20 @@
     
     oh-my-zsh = {
       enable = true;
-      theme = "robbyrussell";
-      plugins = [ "git" "sudo" ];
+      # Spaceship prompt (github.com/spaceship-prompt/spaceship-prompt) shows
+      # the git branch and much more out of the box. It is provided by
+      # pkgs.spaceship-prompt, exposed to oh-my-zsh via customPkgs.
+      theme = "spaceship";
+      custom = "${pkgs.spaceship-prompt}/share/zsh";
+      plugins = [ "git" "sudo" "colored-man-pages" ];
     };
-    
-    # Multi-line prompt: directory on top, prompt below, git branch on right.
-    # initExtra is appended to .zshrc (after oh-my-zsh is sourced), so the
-    # git_prompt_info function from the git plugin is available here.
+
+    # Spaceship manages the whole prompt (including the git branch) itself,
+    # so we must NOT override PROMPT/RPROMPT here.
     initExtra = ''
-      # Custom prompt with directory above
-      setopt PROMPT_SUBST
-
-      # Function to show current directory on its own line
-      precmd() {
-        print -P "%F{cyan}%~%f"
-      }
-
-      # Simple prompt on the next line
-      PROMPT='%F{green}➜%f  '
-
-      # Right prompt shows the active git branch (oh-my-zsh git plugin)
-      RPROMPT='%F{yellow}$(git_prompt_info)%f'
-
-      # Git prompt styling (oh-my-zsh git plugin)
-      ZSH_THEME_GIT_PROMPT_PREFIX="%F{yellow}("
-      ZSH_THEME_GIT_PROMPT_SUFFIX=")%f"
-      ZSH_THEME_GIT_PROMPT_CLEAN=""
-      ZSH_THEME_GIT_PROMPT_DIRTY="%F{red}*%f"
+      # Tune a couple of spaceship sections to taste (optional).
+      SPACESHIP_PROMPT_ADD_NEWLINE="true"
+      SPACESHIP_GIT_BRANCH_SHOW="true"
     '';
   };
 }
