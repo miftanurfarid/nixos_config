@@ -25,6 +25,15 @@
     # PDF command-line utilities (pdftotext, pdftoppm, pdfinfo, ...).
     # mnf-only, same scope as rclone.
     poppler-utils
+    # --- Disertasi / Python tooling ---
+    # Editor (FOSS VSCodium; Jupyter/Python/LaTeX extensions via Open VSX).
+    vscodium
+    # Base Python + fast project env manager (uv handles per-project deps,
+    # including jupyter/ipkernel: `uv add jupyter ipykernel` in each project).
+    python312
+    uv
+    # TeX Live (small scheme) for building LaTeX disertasi to PDF.
+    texlive.combined.scheme-small
   ];
 
   # Copy custom kitty theme (referenced by shared/programs/kitty.nix) and the
