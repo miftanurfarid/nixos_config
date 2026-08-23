@@ -6,6 +6,7 @@
   imports = [
     ../../shared/programs/kitty.nix
     ../../shared/programs/hermes-agent.nix
+    ../../shared/programs/zsh-eza.nix
   ];
 
   # Modern ls replacement (Rust). mnf-specific dev tooling.
