@@ -32,55 +32,35 @@
     # including jupyter/ipkernel: `uv add jupyter ipykernel` in each project).
     python312
     uv
-    # TeX Live (small scheme) for building LaTeX disertasi to PDF.
+    # TeX Live for building LaTeX disertasi to PDF.
+    # IMPORTANT: latexmk/biber/biblatex are TeX-format packages whose binaries
+    # are injected INTO the texlive bundle via texlive.combine, NOT exposed as
+    # standalone bin packages. Listing them in home.packages alone built the
+    # man-page but never linked bin/latexmk -> `which latexmk` failed. So we
+    # build ONE combined bundle on top of scheme-small instead of a flat list.
     # We deliberately stay on scheme-small and cherry-pick only what a
     # disertasi needs, instead of pulling scheme-medium (~17G) or
     # scheme-full (~39G). Any package already in scheme-small is merely
     # re-referenced (Nix store is content-addressed, so no extra disk).
-    # latexmk is NOT in scheme-small (it ships with collection-binextra,
-    # which only medium/full pull in); LaTeX Workshop's default recipe needs
-    # it, so add it explicitly.
-    texlive.combined.scheme-small
-    texlivePackages.latexmk
-    # --- Disertasi cherry-picks ---
-    # Bibliography / citations
-    texlivePackages.biblatex
-    texlivePackages.biber     # biblatex backend (not in scheme-small)
-    # Mathematics
-    texlivePackages.amsmath   # amsmath + amscls (align, cases, etc.)
-    texlivePackages.amsfonts  # amssymb, amsfonts
-    texlivePackages.mathtools
-    texlivePackages.trfsigns  # Laplace/Fourier transform symbols (engineering)
-    # Graphics / figures / diagrams
-    texlivePackages.graphics  # provides graphicx (nix attr name != CTAN)
-    texlivePackages.pgf       # provides tikz (nix attr name != CTAN)
-    texlivePackages.xcolor
-    texlivePackages.float
-    texlivePackages.caption   # also provides subcaption
-    # Tables
-    texlivePackages.booktabs
-    texlivePackages.multirow
-    texlivePackages.makecell
-    texlivePackages.siunitx
-    # Cross-ref / layout / typography
-    texlivePackages.hyperref
-    texlivePackages.cleveref
-    texlivePackages.enumitem
-    texlivePackages.geometry
-    texlivePackages.setspace
-    texlivePackages.microtype
-    texlivePackages.xpatch
-    texlivePackages.xstring
-    # Localization / quoting / URLs
-    texlivePackages.babel
-    texlivePackages.csquotes
-    texlivePackages.url
-    texlivePackages.natbib    # alt citation style
-    # Algorithms / code listings
-    texlivePackages.algorithm2e
-    texlivePackages.listings
-    # Boxes (tcolorbox pulls adjustbox/collectbox as deps automatically)
-    texlivePackages.tcolorbox
+    (texlive.combine {
+      inherit (texlive) scheme-small;
+      inherit (texlivePackages)
+        # LaTeX Workshop's default recipe needs latexmk; biber is the
+        # biblatex backend. Neither ships in scheme-small.
+        latexmk biber biblatex
+        # Mathematics
+        amsmath amsfonts mathtools trfsigns
+        # Graphics / figures / diagrams
+        graphics pgf xcolor float caption
+        # Tables
+        booktabs multirow makecell siunitx
+        # Cross-ref / layout / typography
+        hyperref cleveref enumitem geometry setspace microtype xpatch xstring
+        # Localization / quoting / URLs
+        babel csquotes url natbib
+        # Algorithms / code listings
+        algorithm2e listings tcolorbox;
+    })
   ];
 
   # Copy custom kitty theme (referenced by shared/programs/kitty.nix) and the
